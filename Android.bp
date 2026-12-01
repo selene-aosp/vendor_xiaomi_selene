@@ -53,6 +53,43 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libQstAlgo",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libQstAlgo.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libQstAlgo.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libTEECommon",
     owner: "xiaomi",
     strip: {
@@ -726,43 +763,6 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "liblog",
                 "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libteei_daemon_vfs",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libteei_daemon_vfs.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libteei_daemon_vfs.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
                 "libc",
                 "libm",
                 "libdl",
@@ -3855,35 +3855,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "gatekeeper.beanpod",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/gatekeeper.beanpod.so",
-            ],
-            shared_libs: [
-                "libTEECommon",
-                "libimsg_log",
-                "liblog",
-                "libhardware",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "gps.default",
     owner: "xiaomi",
     strip: {
@@ -3898,72 +3869,6 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libhardware",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    relative_install_path: "hw",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "hwcomposer.mt6768",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/hw/hwcomposer.mt6768.so",
-            ],
-            shared_libs: [
-                "libprocessgroup_shim",
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libsync",
-                "libdpframework",
-                "libhardware",
-                "libgralloc_extra",
-                "libbinder",
-                "libpower",
-                "libhidlbase",
-                "libhwbinder",
-                "libhidltransport",
-                "libprocessgroup",
-                "libbase",
-                "libnativewindow",
-                "libladder",
-                "android.hardware.graphics.mapper@2.0",
-                "android.hardware.graphics.mapper@2.1",
-                "android.hardware.graphics.mapper@4.0",
-                "vendor.mediatek.hardware.composer_ext@1.0",
-                "libcomposer_ext",
-                "libgralloctypes",
-                "libpqparamparser",
-                "libmml",
-                "libdmabufheap",
-                "libxml2",
-                "libged",
-                "libpq_prot",
-                "vendor.mediatek.hardware.pq@2.0",
-                "vendor.mediatek.hardware.pq@2.1",
-                "vendor.mediatek.hardware.pq@2.2",
-                "vendor.mediatek.hardware.pq@2.3",
-                "vendor.mediatek.hardware.pq@2.4",
-                "vendor.mediatek.hardware.pq@2.5",
-                "vendor.mediatek.hardware.pq@2.6",
-                "vendor.mediatek.hardware.pq@2.7",
-                "vendor.mediatek.hardware.pq@2.8",
-                "vendor.mediatek.hardware.pq@2.9",
-                "vendor.mediatek.hardware.pq@2.10",
-                "vendor.mediatek.hardware.pq@2.11",
                 "libc++",
                 "libc",
                 "libm",
@@ -5152,6 +5057,31 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "libutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libQstAlgo-K19S",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libQstAlgo-K19S.so",
+            ],
+            shared_libs: [
                 "liblog",
                 "libc++",
                 "libc",
@@ -8770,68 +8700,6 @@ cc_prebuilt_library_shared {
                 "libc",
                 "libm",
                 "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libQstAlgo",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libQstAlgo.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libdl",
-                "libc",
-                "libm",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libQstAlgo.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libdl",
-                "libc",
-                "libm",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libQstAlgo-K19S",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libQstAlgo-K19S.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libdl",
-                "libc",
-                "libm",
             ],
         },
     },
@@ -15672,34 +15540,6 @@ prebuilt_etc_xml {
 }
 
 cc_prebuilt_binary {
-    name: "bp_kmsetkey_ca",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/bp_kmsetkey_ca",
-            ],
-            shared_libs: [
-                "libhardware",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "ccci_mdinit",
     owner: "xiaomi",
     target: {
@@ -15956,44 +15796,6 @@ cc_prebuilt_binary {
                 "libhidlbase",
                 "liblog",
                 "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.keymaster@4.1-service.beanpod",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libbase",
-                "libutils",
-                "libhardware",
-                "libhidlbase",
-                "libkeymaster_messages",
-                "libkeymaster4",
-                "libkeymaster41",
-                "android.hardware.keymaster@4.0",
-                "android.hardware.keymaster@4.1",
-                "libkeymaster4_1support",
-                "libTEECommon",
                 "libc++",
                 "libc",
                 "libm",
@@ -16648,33 +16450,6 @@ cc_prebuilt_binary {
                 "libcutils",
                 "libhardware_legacy",
                 "libhardware",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "teei_daemon",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/teei_daemon",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libteei_daemon_vfs",
                 "libc++",
                 "libc",
                 "libm",
